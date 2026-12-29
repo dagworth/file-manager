@@ -10,6 +10,12 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 find_package(Qt6 REQUIRED COMPONENTS Widgets)
 qt_standard_project_setup()
 
-qt_add_executable(file-manager src/main.cpp)
+qt_add_executable(file-manager
+    src/main.cpp
+    src/FileTree.h
+    src/FileTree.cpp
+    src/Preview.h
+    src/Preview.cpp
+)
 target_link_libraries(file-manager PRIVATE Qt6::Widgets)
 target_compile_options(file-manager PRIVATE -Wall -Wextra)
