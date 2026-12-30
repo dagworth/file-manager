@@ -1,22 +1,13 @@
 #include "FileTree.h"
 #include <QDir>
-#include <QStyledItemDelegate>
 
 using namespace std;
 
-class TallRowDelegate : public QStyledItemDelegate {
-    public:
-        using QStyledItemDelegate::QStyledItemDelegate;
-
-        QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override {
-            QSize size = QStyledItemDelegate::sizeHint(option, index);
-            size.setHeight(size.height() * 2);
-            return size;
-        }
-};
-
 FileTree::FileTree(QString path) {
-    setItemDelegate(new TallRowDelegate(this));
+    setStyleSheet(
+        "QListWidget { font-family: 'Atkinson Hyperlegible'; font-size: 16px; }"
+        "QListWidget::item { height: 25px; }"
+    );
     openFolder(path);
 }
 
