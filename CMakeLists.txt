@@ -16,6 +16,11 @@ qt_add_executable(file-manager
     src/FileTree.cpp
     src/Preview.h
     src/Preview.cpp
+    src/previews/FilePreview.h
+    src/previews/ImagePreview.h
+    src/previews/ImagePreview.cpp
+    src/previews/TextPreview.h
+    src/previews/TextPreview.cpp
     src/keybinds.h
     src/keybinds.cpp
 )

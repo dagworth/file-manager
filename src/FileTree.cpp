@@ -5,7 +5,7 @@ using namespace std;
 
 FileTree::FileTree(QString path) {
     setStyleSheet(
-        "QListWidget { font-family: 'Atkinson Hyperlegible'; font-size: 16px; }"
+        "QListWidget { font-family: 'Atkinson Hyperlegible'; font-size: 16px; background: transparent; color: }"
         "QListWidget::item { height: 25px; }"
     );
     openFolder(path);
@@ -13,6 +13,7 @@ FileTree::FileTree(QString path) {
 
 void FileTree::openFolder(QString path) {
     currentPath = path;
+    clearSelection();
     clear();
     const QDir dir(currentPath);
     addItems(dir.entryList(
