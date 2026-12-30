@@ -1,9 +1,22 @@
 #include "FileTree.h"
 #include <QDir>
+#include <QStyledItemDelegate>
 
 using namespace std;
 
+class TallRowDelegate : public QStyledItemDelegate {
+    public:
+        using QStyledItemDelegate::QStyledItemDelegate;
+
+        QSize sizeHint(const QStyleOptionViewItem &option, const QModelIndex &index) const override {
+            QSize size = QStyledItemDelegate::sizeHint(option, index);
+            size.setHeight(size.height() * 2);
+            return size;
+        }
+};
+
 FileTree::FileTree(QString path) {
+    setItemDelegate(new TallRowDelegate(this));
     openFolder(path);
 }
 
@@ -22,8 +35,9 @@ QListWidgetItem* FileTree::hoveredItem() {
     return itemAt(viewport()->mapFromGlobal(QCursor::pos()));
 }
 
-QString FileTree::getPathFromName(QString name) {
-    return QDir(currentPath).filePath(name);
+QString FileTree::getPathFromItem(QListWidgetItem* item) {
+    if (!item) return "";
+    return QDir(currentPath).filePath(item->text());
 }
 
 QString FileTree::getCurrentParentPath() {
@@ -31,5 +45,5 @@ QString FileTree::getCurrentParentPath() {
 }
 
 bool FileTree::isFolderFromPath(QString path) {
-    return item && QFileInfo(path).isDir();
+    return QFileInfo(path).isDir();
 }

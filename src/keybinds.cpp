@@ -7,14 +7,11 @@ void connectKeybinds(QWidget *window, FileTree *tree) {
     auto open_dir = new QShortcut(Qt::Key_E, window);
     open_dir->setAutoRepeat(false);
     QObject::connect(open_dir, &QShortcut::activated, window, [=] {
-        QString selected = tree->selectedItems().value(0)->text();
-        if(!tree->isFolderFromPath(selected)){ //tries the selected first
-            QListWidgetItem* a = tree->hoveredItem();
-            if(a != nullptr) selected = a->text();
-        }
-        if (!tree->isFolderFromPath(selected)) return;
+        QString path = tree->getPathFromItem(tree->selectedItems().value(0)); //tries the selected first
+        if (!tree->isFolderFromPath(path)) path = tree->getPathFromItem(tree->hoveredItem());
+        if (!tree->isFolderFromPath(path)) return;
 
-        const QFileInfo info(tree->getPathFromName(selected));
+        const QFileInfo info(path);
         if (info.isReadable() && info.isExecutable()) tree->openFolder(info.filePath());
         else QMessageBox::warning(window, "a", "no permission");
     });

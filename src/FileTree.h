@@ -7,7 +7,7 @@ class FileTree : public QListWidget {
         FileTree(QString path);
         void openFolder(QString path);
         QListWidgetItem* hoveredItem();
-        QString getPathFromName(QString name);
+        QString getPathFromItem(QListWidgetItem* item);
         QString getCurrentParentPath();
         bool isFolderFromPath(QString path);
     private:
