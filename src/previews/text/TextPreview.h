@@ -1,6 +1,6 @@
 #pragma once
 
-#include "FilePreview.h"
+#include "../FilePreview.h"
 #include <QPlainTextEdit>
 
 class TextPreview : public QPlainTextEdit, public FilePreview {

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "FilePreview.h"
+#include "../FilePreview.h"
 #include <QPixmap>
 
 class ImagePreview : public QWidget, public FilePreview {

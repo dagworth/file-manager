@@ -1,6 +1,7 @@
 #include "Preview.h"
-#include "previews/ImagePreview.h"
-#include "previews/TextPreview.h"
+#include "previews/image/ImagePreview.h"
+#include "previews/pdf/PdfPreview.h"
+#include "previews/text/TextPreview.h"
 
 #include <QFileInfo>
 #include <QMimeDatabase>
@@ -10,6 +11,7 @@ Preview::Preview() {
     addWidget(empty);
 
     addPreview(new ImagePreview);
+    addPreview(new PdfPreview);
     addPreview(new TextPreview);
 }
 

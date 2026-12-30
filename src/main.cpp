@@ -13,7 +13,7 @@ int main(int argc, char *argv[]) {
     QWidget window;
     window.setAttribute(Qt::WA_TranslucentBackground);
     window.setAttribute(Qt::WA_NoSystemBackground, false);
-    // window.setPalette(QColor(30, 30, 30, 100));
+    window.setPalette(QColor(30, 30, 30, 100));
 
     auto tree = new FileTree(path);
     auto preview = new Preview;
