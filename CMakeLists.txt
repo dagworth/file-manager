@@ -16,6 +16,8 @@ qt_add_executable(file-manager
     src/FileTree.cpp
     src/Preview.h
     src/Preview.cpp
+    src/keybinds.h
+    src/keybinds.cpp
 )
 target_link_libraries(file-manager PRIVATE Qt6::Widgets)
 target_compile_options(file-manager PRIVATE -Wall -Wextra)

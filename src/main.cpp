@@ -3,6 +3,7 @@
 
 #include "FileTree.h"
 #include "Preview.h"
+#include "keybinds.h"
 
 int main(int argc, char *argv[]) {
     QApplication app(argc, argv);
@@ -10,10 +11,14 @@ int main(int argc, char *argv[]) {
     const QString path = args.size() == 1 ? args.at(0) : args.at(1);
 
     QWidget window;
+    auto tree = new FileTree(path);
 
     auto layout = new QVBoxLayout(&window);
-    layout->addWidget(new FileTree(path), 1);
+    layout->addWidget(tree, 1);
     layout->addWidget(new Preview, 1);
+
+    connectKeybinds(&window, tree);
+
     window.show();
 
     return app.exec();
