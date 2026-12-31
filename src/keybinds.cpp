@@ -3,7 +3,7 @@
 #include <QMessageBox>
 #include <QShortcut>
 
-void connectKeybinds(QWidget *window, FileTree *tree) {
+void connectKeybinds(QWidget *window, FileTree *tree, Preview *preview) {
     auto open_dir = new QShortcut(Qt::Key_E, window);
     open_dir->setAutoRepeat(false);
     QObject::connect(open_dir, &QShortcut::activated, window, [=] {
@@ -24,9 +24,28 @@ void connectKeybinds(QWidget *window, FileTree *tree) {
         else QMessageBox::warning(window, "a", "no permission");
     });
 
+    auto setAppPreview = [=](bool big) {
+        tree->setVisible(!big);
+        
+        //dont let these work while preview
+        open_dir->setEnabled(!big);
+        exit_dir->setEnabled(!big);
+
+        if (big) preview->currentWidget()->setFocus();
+
+        else tree->setFocus();
+    };
+
+    auto big_preview = new QShortcut(Qt::Key_F, window);
+    big_preview->setAutoRepeat(false);
+    QObject::connect(big_preview, &QShortcut::activated, window, [=] {
+        setAppPreview(!tree->isHidden());
+    });
+
     auto unselect = new QShortcut(Qt::Key_Escape, window);
     unselect->setAutoRepeat(false);
     QObject::connect(unselect, &QShortcut::activated, window, [=] {
-        tree->clearSelection();
+        if (tree->isHidden()) setAppPreview(false);
+        else tree->clearSelection();
     });
 }

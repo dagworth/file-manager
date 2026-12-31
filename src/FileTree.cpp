@@ -8,6 +8,7 @@ FileTree::FileTree(QString path) {
         "QListWidget { font-family: 'Atkinson Hyperlegible'; font-size: 16px; background: transparent; color: }"
         "QListWidget::item { height: 25px; }"
     );
+    setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     openFolder(path);
 }
 

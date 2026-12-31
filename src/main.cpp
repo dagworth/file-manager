@@ -27,7 +27,7 @@ int main(int argc, char *argv[]) {
         preview->showFile(tree->getPathFromItem(tree->selectedItems().value(0)));
     });
 
-    connectKeybinds(&window, tree);
+    connectKeybinds(&window, tree, preview);
 
     window.show();
 

@@ -4,10 +4,13 @@
 #include "previews/text/TextPreview.h"
 
 #include <QFileInfo>
+#include <QLabel>
 #include <QMimeDatabase>
 
 Preview::Preview() {
-    empty = new QWidget;
+    auto label = new QLabel("no preview");
+    label->setAlignment(Qt::AlignCenter);
+    empty = label;
     addWidget(empty);
 
     addPreview(new ImagePreview);
