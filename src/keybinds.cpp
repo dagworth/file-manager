@@ -3,6 +3,9 @@
 #include <QMessageBox>
 #include <QShortcut>
 
+bool half_fullscreen = false;
+bool fullscreen = false;
+
 void connectKeybinds(QWidget *window, FileTree *tree, Preview *preview) {
     auto open_dir = new QShortcut(Qt::Key_E, window);
     open_dir->setAutoRepeat(false);
@@ -24,28 +27,41 @@ void connectKeybinds(QWidget *window, FileTree *tree, Preview *preview) {
         else QMessageBox::warning(window, "a", "no permission");
     });
 
-    auto setAppPreview = [=](bool big) {
-        tree->setVisible(!big);
+    auto updatePreview = [=] {
+        tree->setVisible(!half_fullscreen);
+        window->setWindowState(window->windowState().setFlag(Qt::WindowFullScreen, fullscreen));
         
-        //dont let these work while preview
-        open_dir->setEnabled(!big);
-        exit_dir->setEnabled(!big);
+        open_dir->setEnabled(!half_fullscreen);
+        exit_dir->setEnabled(!half_fullscreen);
 
-        if (big) preview->currentWidget()->setFocus();
-
+        if (half_fullscreen) preview->currentWidget()->setFocus();
         else tree->setFocus();
     };
 
-    auto big_preview = new QShortcut(Qt::Key_F, window);
-    big_preview->setAutoRepeat(false);
-    QObject::connect(big_preview, &QShortcut::activated, window, [=] {
-        setAppPreview(!tree->isHidden());
+    auto half_preview = new QShortcut(Qt::Key_F, window);
+    half_preview->setAutoRepeat(false);
+    QObject::connect(half_preview, &QShortcut::activated, window, [=] {
+        half_fullscreen = !half_fullscreen;
+        fullscreen = false;
+        updatePreview();
+    });
+
+    auto full_preview = new QShortcut(Qt::SHIFT | Qt::Key_F, window);
+    full_preview->setAutoRepeat(false);
+    QObject::connect(full_preview, &QShortcut::activated, window, [=] {
+        fullscreen = !fullscreen;
+        half_fullscreen = fullscreen;
+        updatePreview();
     });
 
     auto unselect = new QShortcut(Qt::Key_Escape, window);
     unselect->setAutoRepeat(false);
     QObject::connect(unselect, &QShortcut::activated, window, [=] {
-        if (tree->isHidden()) setAppPreview(false);
+        if (half_fullscreen) {
+            half_fullscreen = false;
+            fullscreen = false;
+            updatePreview();
+        }
         else tree->clearSelection();
     });
 }
