@@ -4,10 +4,17 @@
 using namespace std;
 
 FileTree::FileTree(QString path) {
-    setStyleSheet(
-        "QListWidget { font-family: 'Atkinson Hyperlegible'; font-size: 16px; background: transparent; color: white; }"
-        "QListWidget::item { height: 25px; }"
-    );
+    setStyleSheet(R"(
+        QListWidget {
+            font-family: 'Atkinson Hyperlegible';
+            font-size: 16px;
+            background: rgba(0, 0, 0, 0);
+            alternate-background-color: rgba(255, 255, 255, 15);
+            color: white;
+        }
+        QListWidget::item { height: 25px; }
+    )");
+    setAlternatingRowColors(true);
     setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     openFolder(path);
 }
