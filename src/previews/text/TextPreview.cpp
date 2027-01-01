@@ -3,6 +3,7 @@
 
 TextPreview::TextPreview() {
     setReadOnly(true);
+    setStyleSheet("QPlainTextEdit { background: transparent; color: white; }");
 }
 
 bool TextPreview::load(QString path, QMimeType type) {

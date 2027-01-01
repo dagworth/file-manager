@@ -14,11 +14,13 @@
           pkgs.cmake
           pkgs.ninja
           pkgs.gcc
+          pkgs.pkg-config
           pkgs.qt6.wrapQtAppsHook
         ];
         buildInputs = [
           pkgs.qt6.qtbase
-          pkgs.qt6.qtwebengine # has the pdf module
+          pkgs.qt6.qtwebengine #pdf
+          pkgs.mpv-unwrapped #mpv
         ];
       };
     };

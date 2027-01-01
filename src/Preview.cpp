@@ -2,6 +2,7 @@
 #include "previews/image/ImagePreview.h"
 #include "previews/pdf/PdfPreview.h"
 #include "previews/text/TextPreview.h"
+#include "previews/video/VideoPreview.h"
 
 #include <QFileInfo>
 #include <QLabel>
@@ -16,6 +17,7 @@ Preview::Preview() {
     addPreview(new ImagePreview);
     addPreview(new PdfPreview);
     addPreview(new TextPreview);
+    addPreview(new VideoPreview);
 }
 
 void Preview::addPreview(FilePreview* preview) {
